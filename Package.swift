@@ -1,7 +1,8 @@
-// swift-tools-version:4.2
+// swift-tools-version:6.2
 
 /**
  *  ShellOut
+ *  Copyright (c) Alan DeGuzman 2026
  *  Copyright (c) John Sundell 2017
  *  Licensed under the MIT license. See LICENSE file.
  */

@@ -5,6 +5,10 @@ Welcome to ShellOut, a simple package that enables you to easily “shell out”
 
 Even though you can accomplish most of the tasks you need to do in native Swift code, sometimes you need to invoke the power of the command line from a script or tool - and this is exactly what ShellOut makes so simple.
 
+## Forked
+
+This project is a fork of the original upstream [ShellOut](https://github.com/JohnSundell/ShellOut). 
+
 ## Usage
 
 Just call `shellOut()`, and specify what command you want to run, along with any arguments you want to pass:
@@ -64,7 +68,7 @@ try shellOut(to: .createSymlink(to: "target", at: "link"))
 try shellOut(to: .expandSymlink(at: "link"))
 ```
 
-*For a more powerful and object-oriented way to handle Files & Folders in Swift, check out [Files](https://github.com/JohnSundell/Files)*
+*For a more powerful and object-oriented way to handle Files & Folders in Swift, check out [Files](https://github.com/alandeguz/Files)*
 
 ### Use [Marathon](https://github.com/JohnSundell/Marathon)
 
@@ -109,11 +113,6 @@ Don't see what you're looking for in the list above? You can easily define your 
 
 ### For command line tools
 
-- Add `.package(url: "https://github.com/JohnSundell/ShellOut.git", from: "2.0.0")` to your `Package.swift` file's `dependencies`.
+- Add `.package(url: "https://github.com/alandeguz/ShellOut.git", from: "2.0.0")` to your `Package.swift` file's `dependencies`.
 - Update your packages using `$ swift package update`.
 
-## Help, feedback or suggestions?
-
-- [Open an issue](https://github.com/JohnSundell/ShellOut/issues/new) if you need help, if you found a bug, or if you want to discuss a feature request.
-- [Open a PR](https://github.com/JohnSundell/ShellOut/pull/new/master) if you want to make some change to ShellOut.
-- Contact [@johnsundell on Twitter](https://twitter.com/johnsundell) for discussions, news & announcements about ShellOut & other projects.

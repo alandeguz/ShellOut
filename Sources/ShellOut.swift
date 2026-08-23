@@ -1,5 +1,6 @@
 /**
  *  ShellOut
+ *  Copyright (c) Alan DeGuzman 2026
  *  Copyright (c) John Sundell 2017
  *  Licensed under the MIT license. See LICENSE file.
  */
@@ -389,8 +390,7 @@ private extension Process {
         // a single dispatch queue.
         let outputQueue = DispatchQueue(label: "bash-output-queue")
 
-        var outputData = Data()
-        var errorData = Data()
+        let capturedData = ShellOutputData()
 
         let outputPipe = Pipe()
         standardOutput = outputPipe
@@ -402,7 +402,7 @@ private extension Process {
         outputPipe.fileHandleForReading.readabilityHandler = { handler in
             let data = handler.availableData
             outputQueue.async {
-                outputData.append(data)
+                capturedData.output.append(data)
                 outputHandle?.write(data)
             }
         }
@@ -410,7 +410,7 @@ private extension Process {
         errorPipe.fileHandleForReading.readabilityHandler = { handler in
             let data = handler.availableData
             outputQueue.async {
-                errorData.append(data)
+                capturedData.error.append(data)
                 errorHandle?.write(data)
             }
         }
@@ -420,8 +420,8 @@ private extension Process {
 
         #if os(Linux)
         outputQueue.sync {
-            outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-            errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
+            capturedData.output = outputPipe.fileHandleForReading.readDataToEndOfFile()
+            capturedData.error = errorPipe.fileHandleForReading.readDataToEndOfFile()
         }
         #endif
 
@@ -446,14 +446,20 @@ private extension Process {
             if terminationStatus != 0 {
                 throw ShellOutError(
                     terminationStatus: terminationStatus,
-                    errorData: errorData,
-                    outputData: outputData
+                    errorData: capturedData.error,
+                    outputData: capturedData.output
                 )
             }
 
-            return outputData.shellOutput()
+            return capturedData.output.shellOutput()
         }
     }
+}
+
+/// Mutable process output confined to the serial output queue above.
+private final class ShellOutputData: @unchecked Sendable {
+    var output = Data()
+    var error = Data()
 }
 
 private extension FileHandle {
